@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hack-0-Week | Travel Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.3rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color .2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(120deg, rgba(15, 118, 110, .82), rgba(30, 41, 59, .58)),
+        url("https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+      color: #fff;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .hero-content {
+      max-width: 640px;
+      padding: 4rem 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.6rem;
+      color: #e2e8f0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #1f2937;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, .35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ecfeff;
+      color: #0e7490;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .newsletter {
+      background: linear-gradient(135deg, #0f766e, #0f172a);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      width: min(320px, 100%);
+      margin-right: 0.6rem;
+    }
+
+    .newsletter button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.15rem;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    footer {
+      padding: 1.6rem 0 2rem;
+      color: #64748b;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav ul {
+        gap: 0.8rem;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-wrap {
+        flex-direction: column;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="logo">Wanderly Journal</div>
+      <nav>
+        <ul>
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <h1>Stories, routes, and practical tips for your next journey.</h1>
+      <p>
+        A modern travel blog for curious explorers. Discover hidden gems, local food guides,
+        and easy itineraries crafted by experienced travelers.
+      </p>
+      <a class="btn" href="#destinations">Explore Destinations</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="destinations">
+      <h2>Featured Destinations</h2>
+      <p class="section-sub">Handpicked places we recommend for unforgettable experiences.</p>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Ocean coast at sunset" />
+          <div class="card-body">
+            <span class="tag">Beach Escape</span>
+            <h3>Bali, Indonesia</h3>
+            <p>Surf-friendly beaches, jungle temples, and boutique stays for every budget.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?auto=format&fit=crop&w=1200&q=80" alt="City lights and mountain view" />
+          <div class="card-body">
+            <span class="tag">City + Nature</span>
+            <h3>Kyoto, Japan</h3>
+            <p>Ancient shrines, tea houses, and scenic day trips during cherry blossom season.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80" alt="Mountain village in Europe" />
+          <div class="card-body">
+            <span class="tag">Mountain Trails</span>
+            <h3>Interlaken, Switzerland</h3>
+            <p>Alpine train routes, panoramic hikes, and cozy cafés with lake views.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="guides">
+      <div class="newsletter">
+        <div>
+          <h2>Get weekly travel insights</h2>
+          <p>Join our newsletter for route ideas, budget tips, and seasonal destination picks.</p>
+        </div>
+        <form>
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about">
+    © 2026 Wanderly Journal · Crafted for modern travelers.
+  </footer>
+</body>
+</html>
